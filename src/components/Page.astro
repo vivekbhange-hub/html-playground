@@ -1,0 +1,46 @@
+---
+// Shared frame for every tool page: heading, the tool (slot), how-to steps and FAQ, with structured data.
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data/site.js';
+
+interface Props { page: { path: string; name: string; title: string; description: string; h1: string; lede: string; steps: string[]; faq: { q: string; a: string }[] } }
+const { page } = Astro.props;
+const url = new URL(page.path, SITE.origin).href;
+const isHome = page.path === '/';
+const ld: object[] = [
+  {
+    '@type': 'WebApplication', name: isHome ? SITE.name : `${page.name} | ${SITE.name}`, url, description: page.description,
+    applicationCategory: 'DeveloperApplication', operatingSystem: 'Any (runs in a web browser)', isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, author: { '@type': 'Person', name: SITE.author, url: SITE.authorUrl },
+  },
+  { '@type': 'FAQPage', mainEntity: page.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  isHome
+    ? { '@type': 'WebSite', name: SITE.name, url, publisher: { '@type': 'Person', name: SITE.author, url: SITE.authorUrl } }
+    : { '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: SITE.name, item: `${SITE.origin}/` },
+        { '@type': 'ListItem', position: 2, name: page.name, item: url },
+      ] },
+];
+---
+<Base title={`${page.title} | ${SITE.name}`} description={page.description} jsonLd={ld}>
+  <div class="wrap-wide">
+    <header class="page-head">
+      <h1>{page.h1}</h1>
+      <p class="lede">{page.lede}</p>
+    </header>
+    <slot />
+  </div>
+  <section class="section">
+    <div class="wrap">
+      <h2>How to use it</h2>
+      <ol class="steps">{page.steps.map((s) => <li>{s}</li>)}</ol>
+    </div>
+  </section>
+  <section class="section">
+    <div class="narrow">
+      <h2>Questions</h2>
+      <div class="faq">{page.faq.map((f) => <details name="faq"><summary>{f.q}</summary><div><p>{f.a}</p></div></details>)}</div>
+      <p class="more">Also free and private: <a href={SITE.markdown}>Markdown Preview</a> and <a href={SITE.pdf}>Private PDF tools</a>.</p>
+    </div>
+  </section>
+</Base>

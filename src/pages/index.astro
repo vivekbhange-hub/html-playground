@@ -1,0 +1,66 @@
+---
+import Page from '../components/Page.astro';
+import { PAGES } from '../data/site.js';
+const tabs = [['html', 'HTML'], ['css', 'CSS'], ['js', 'JavaScript']];
+---
+<Page page={PAGES.home}>
+  <section class="editor" data-playground aria-label="Code playground">
+    <div class="toolbar" role="toolbar" aria-label="Playground actions">
+      <div class="tb-group">
+        <button type="button" class="tb-btn primary" data-act="run">Run</button>
+        <button type="button" class="tb-btn" data-act="stop">Stop</button>
+        <label class="toggle"><input type="checkbox" data-autorun checked /> Auto-run</label>
+        <label class="toggle net" title="Lets the preview load scripts, styles, images and data from other https sites. It stays sandboxed."><input type="checkbox" data-network /> Allow network</label>
+      </div>
+      <div class="tb-group">
+        <label class="tb-btn" for="open-file">Open .html</label>
+        <input id="open-file" class="sr-only" type="file" accept=".html,.htm,text/html" />
+        <button type="button" class="tb-btn" data-act="download">Download .html</button>
+        <button type="button" class="tb-btn" data-act="share">Copy share link</button>
+        <button type="button" class="tb-btn" data-act="sample">Example</button>
+      </div>
+      <div class="tb-group views" aria-label="Layout">
+        <button type="button" class="tb-btn" data-view="write" aria-pressed="false">Code</button>
+        <button type="button" class="tb-btn" data-view="split" aria-pressed="true">Split</button>
+        <button type="button" class="tb-btn" data-view="preview" aria-pressed="false">Preview</button>
+      </div>
+    </div>
+
+    <p class="banner" data-banner hidden></p>
+
+    <div class="panes" data-view-mode="split">
+      <div class="pane pane-src">
+        <div class="tabs" role="tablist" aria-label="Code">
+          {tabs.map(([id, label], i) => (
+            <button type="button" role="tab" class="tab" id={`tab-${id}`} data-lang={id} aria-controls={`code-${id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? '0' : '-1'}><span class="dot" aria-hidden="true"></span>{label}</button>
+          ))}
+        </div>
+        {tabs.map(([id, label], i) => (
+          <textarea id={`code-${id}`} role="tabpanel" aria-labelledby={`tab-${id}`} data-code={id} spellcheck="false" autocapitalize="off" autocomplete="off" hidden={i !== 0} placeholder={`${label} goes here…`}></textarea>
+        ))}
+      </div>
+      <div class="pane pane-out">
+        <div class="frame-host" data-frame-host></div>
+        <div class="console" data-console data-collapsed="false">
+          <div class="console-head">
+            <span>Console</span>
+            <span>
+              <button type="button" class="tb-btn" data-act="clear-console">Clear</button>
+              <button type="button" class="tb-btn" data-act="toggle-console" aria-expanded="true">Hide</button>
+            </span>
+          </div>
+          <ol class="console-list" data-console-list aria-label="Console output" aria-live="polite"></ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="statusbar">
+      <span data-saved></span>
+      <span>Preview is sandboxed. Network: <b data-net-state>off</b></span>
+      <span class="sr-only" data-announce aria-live="polite"></span>
+    </div>
+  </section>
+  <script>
+    import '../scripts/playground.js';
+  </script>
+</Page>

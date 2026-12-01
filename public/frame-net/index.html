@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Preview</title>
+<!--
+  The preview frame. The playground loads it in <iframe sandbox="allow-scripts">, so it has an opaque
+  origin: it cannot read the playground's storage, cookies or page, navigate the top window, open
+  windows or submit forms. Its own Content-Security-Policy comes from public/_headers (/frame/*).
+  It waits for one message from its parent, then writes that document into itself.
+-->
+<script>
+  addEventListener('message', function run(e) {
+    if (e.source !== parent || !e.data || e.data.type !== 'hp-run' || typeof e.data.doc !== 'string') return;
+    removeEventListener('message', run);
+    document.open();
+    document.write(e.data.doc);
+    document.close();
+  });
+  parent.postMessage({ type: 'hp-ready' }, '*');
+</script>
+</head>
+<body></body>
+</html>

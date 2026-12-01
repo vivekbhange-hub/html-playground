@@ -1,0 +1,39 @@
+---
+import Page from '../components/Page.astro';
+import { PAGES } from '../data/site.js';
+---
+<Page page={PAGES.formatter}>
+  <section class="editor" data-formatter aria-label="Code formatter">
+    <div class="toolbar" role="toolbar" aria-label="Formatter actions">
+      <div class="tb-group">
+        <label class="sr-only" for="lang">Language</label>
+        <select id="lang" class="tb-select" data-lang>
+          <option value="auto">Detect language</option>
+          <option value="html">HTML</option>
+          <option value="css">CSS</option>
+          <option value="js">JavaScript</option>
+        </select>
+        <button type="button" class="tb-btn primary" data-act="beautify">Beautify</button>
+        <button type="button" class="tb-btn" data-act="minify">Minify</button>
+      </div>
+      <div class="tb-group">
+        <button type="button" class="tb-btn" data-act="copy">Copy result</button>
+        <button type="button" class="tb-btn" data-act="download">Download</button>
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="col">
+        <label class="col-label" for="input">Your code</label>
+        <textarea id="input" spellcheck="false" placeholder="Paste HTML, CSS or JavaScript…"></textarea>
+      </div>
+      <div class="col">
+        <label class="col-label" for="output">Result</label>
+        <textarea id="output" spellcheck="false" readonly></textarea>
+      </div>
+    </div>
+    <div class="statusbar"><span data-info>Paste code, then choose Beautify or Minify.</span><span class="sr-only" data-announce aria-live="polite"></span></div>
+  </section>
+  <script>
+    import '../scripts/formatter.js';
+  </script>
+</Page>

@@ -1,0 +1,32 @@
+---
+import Page from '../components/Page.astro';
+import { PAGES } from '../data/site.js';
+---
+<Page page={PAGES.markdown}>
+  <section class="editor" data-to-md aria-label="HTML to Markdown converter">
+    <div class="toolbar" role="toolbar" aria-label="Converter actions">
+      <div class="tb-group">
+        <button type="button" class="tb-btn primary" data-act="copy">Copy Markdown</button>
+        <button type="button" class="tb-btn" data-act="download">Download .md</button>
+        <button type="button" class="tb-btn" data-act="preview">Open in Markdown Preview</button>
+      </div>
+      <div class="tb-group">
+        <button type="button" class="tb-btn" data-act="clear">Clear</button>
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="col">
+        <label class="col-label" for="input">HTML</label>
+        <textarea id="input" spellcheck="false" placeholder="Paste HTML here…"></textarea>
+      </div>
+      <div class="col">
+        <label class="col-label" for="output">Markdown</label>
+        <textarea id="output" spellcheck="false" readonly></textarea>
+      </div>
+    </div>
+    <div class="statusbar"><span data-info>The Markdown updates as you type.</span><span class="sr-only" data-announce aria-live="polite"></span></div>
+  </section>
+  <script>
+    import '../scripts/to-markdown.js';
+  </script>
+</Page>

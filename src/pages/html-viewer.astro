@@ -1,0 +1,33 @@
+---
+import Page from '../components/Page.astro';
+import { PAGES } from '../data/site.js';
+---
+<Page page={PAGES.viewer}>
+  <section class="editor" data-viewer aria-label="HTML viewer">
+    <div class="toolbar" role="toolbar" aria-label="Viewer actions">
+      <div class="tb-group">
+        <label class="tb-btn primary" for="open-file">Open .html file</label>
+        <input id="open-file" class="sr-only" type="file" accept=".html,.htm,text/html" />
+        <label class="toggle net" title="Runs the page's scripts in the sandbox. Only for files you trust."><input type="checkbox" data-scripts /> Run scripts</label>
+      </div>
+      <div class="tb-group">
+        <button type="button" class="tb-btn" data-act="to-playground">Edit in playground</button>
+        <button type="button" class="tb-btn" data-act="clear">Clear</button>
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="col">
+        <label class="col-label" for="src">HTML source</label>
+        <textarea id="src" spellcheck="false" placeholder="Paste HTML here, or open or drop an .html file…"></textarea>
+      </div>
+      <div class="col">
+        <span class="col-label" data-mode-label>Rendered (scripts off)</span>
+        <div class="frame-host" data-frame-host></div>
+      </div>
+    </div>
+    <div class="statusbar"><span data-info>Nothing loaded yet.</span><span class="sr-only" data-announce aria-live="polite"></span></div>
+  </section>
+  <script>
+    import '../scripts/viewer.js';
+  </script>
+</Page>

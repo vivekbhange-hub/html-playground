@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /frame/
+Disallow: /frame-net/
+
+Sitemap: https://html.vivekbhange.tech/sitemap.xml

@@ -1,0 +1,30 @@
+# Cloudflare Pages headers.
+#
+# The playground pages: scripts only from this site, connections only to this site, frames only from
+# this site (the sandboxed preview at /frame/ and /frame-net/). Remote images are allowed in viewer
+# previews because pasted HTML often uses them. No Connection-Allowlist: the preview frames need
+# their own, looser network rules when "Allow network" is on.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'inline-speculation-rules'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self'; frame-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin
+
+# The preview frame, network OFF (default). Runs the user's inline code; no requests to anywhere.
+# "!" removes the page policy above so only this one applies.
+/frame/*
+  ! Content-Security-Policy
+  ! Cross-Origin-Opener-Policy
+  Content-Security-Policy: default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'self'
+  X-Robots-Tag: noindex
+
+# The preview frame, network ON (only when the person ticks "Allow network").
+/frame-net/*
+  ! Content-Security-Policy
+  ! Cross-Origin-Opener-Policy
+  Content-Security-Policy: default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' https:; style-src 'unsafe-inline' https:; img-src data: blob: https:; font-src data: https:; media-src data: blob: https:; connect-src https: wss:; form-action 'none'; base-uri 'none'; frame-ancestors 'self'
+  X-Robots-Tag: noindex
+
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

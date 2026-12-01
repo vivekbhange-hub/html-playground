@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data/site.js';
+---
+<Base title={`Privacy | ${SITE.name}`} description="How HTML Playground handles your code: it runs in a sandbox in your browser and is never uploaded. Drafts stay on your device.">
+  <div class="narrow">
+    <header class="page-head"><h1>Privacy</h1><p class="lede">Short version: your code never leaves your device.</p></header>
+    <div class="prose">
+      <h2>Your code</h2>
+      <p>Everything runs inside your browser tab. Your HTML, CSS and JavaScript are never sent to this site or anyone else. There is no server that receives code.</p>
+      <h2>Drafts</h2>
+      <p>Your current playground is kept in this browser's local storage so it is still there after you close the tab. It never leaves the device.</p>
+      <h2>Share links</h2>
+      <p>A share link contains all of the code, compressed, after the <code>#</code> in the address. Browsers never send that part of an address to a server. Anyone with the link can read the code.</p>
+      <h2>The preview sandbox</h2>
+      <p>The preview runs in an <code>&lt;iframe sandbox="allow-scripts"&gt;</code> loaded from a separate page with its own security policy. Code in it gets a separate, anonymous origin, so it cannot read this page, your drafts or cookies, cannot change the page address, open pop-ups or submit forms. By default it also cannot make any network request. If you tick "Allow network", code in the preview can load files from and send requests to other https sites, while staying in the sandbox.</p>
+      <h2>Cookies and tracking</h2>
+      <p>No accounts, no cookies, no advertising, and no tracking of your code. The site is hosted on Cloudflare, which keeps standard server logs (such as IP addresses and pages requested) to run and protect the service.</p>
+      <h2>Contact</h2>
+      <p>Made by <a href={SITE.authorUrl} rel="author">{SITE.author}</a>. Questions or problems: open an issue on <a href={`${SITE.repo}/issues`} rel="noopener">GitHub</a>.</p>
+    </div>
+  </div>
+</Base>
