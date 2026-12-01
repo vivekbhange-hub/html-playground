@@ -236,3 +236,10 @@ details[open]::details-content { height: auto; }
   .two-col > * { height: 46dvh; }
   .two-col > :first-child { border-right: 0; border-bottom: 1px solid var(--line); }
 }
+
+/* Theme switch: System (default), Light, Dark. public/theme.js sets data-theme and data-theme-choice. */
+.theme-btn { display: inline-grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 999px; background: none; color: var(--ink-2); cursor: pointer; }
+.theme-btn:hover { background: var(--bg-2); color: var(--ink); }
+.theme-btn .ti { display: none; }
+:root:not([data-theme-choice]) .theme-btn .ti-system, [data-theme-choice="system"] .theme-btn .ti-system,
+[data-theme-choice="light"] .theme-btn .ti-light, [data-theme-choice="dark"] .theme-btn .ti-dark { display: block; }
