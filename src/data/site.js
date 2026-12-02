@@ -30,8 +30,8 @@ const SANDBOX = {
 export const PAGES = {
   home: {
     path: '/', name: 'HTML Playground',
-    title: 'HTML, CSS and JavaScript Playground Online: Free, No Sign-up',
-    description: 'Write HTML, CSS and JavaScript and see the result live, with a console. Sandboxed, private and free. Share by link, download as one HTML file. Nothing is uploaded.',
+    title: 'HTML, CSS and JS Playground Online, Free',
+    description: 'Write HTML, CSS and JavaScript and see the result live, with a console. Sandboxed, private and free. Share by link or download one HTML file.',
     h1: 'HTML, CSS and JavaScript playground',
     lede: 'Write HTML, CSS and JavaScript and see the result as you type, with a console for logs and errors. The preview runs in a locked-down sandbox, and nothing is uploaded.',
     steps: ['Type HTML, CSS and JavaScript in the three tabs, or open an .html file.', 'Watch the preview update. console.log output and errors appear in the console underneath.', 'Download the result as one .html file, or copy a share link.'],
@@ -43,7 +43,7 @@ export const PAGES = {
   },
   viewer: {
     path: '/html-viewer/', name: 'HTML Viewer',
-    title: 'HTML Viewer Online: Open and View HTML Files Safely',
+    title: 'HTML Viewer: Open HTML Files Safely',
     description: 'Paste HTML or open an .html file to see it rendered, safely. Scripts stay off unless you turn them on, and the file is never uploaded. Free, no sign-up.',
     h1: 'HTML viewer',
     lede: 'Paste HTML or open an .html file to see how it looks. Scripts are off by default, so even an unknown file cannot do anything, and the file never leaves your device.',
@@ -56,7 +56,7 @@ export const PAGES = {
   },
   formatter: {
     path: '/html-formatter/', name: 'HTML Formatter',
-    title: 'HTML Formatter and Minifier: Beautify HTML, CSS and JS',
+    title: 'HTML Formatter: Beautify and Minify Code',
     description: 'Beautify or minify HTML, CSS and JavaScript in your browser. Paste messy code, get clean, indented code back, or shrink it for production. Free and private.',
     h1: 'HTML, CSS and JavaScript formatter',
     lede: 'Turn messy or minified code into clean, indented code, or shrink it for production. Works for HTML, CSS and JavaScript, right in your browser.',
@@ -69,7 +69,7 @@ export const PAGES = {
   },
   markdown: {
     path: '/html-to-markdown/', name: 'HTML to Markdown',
-    title: 'HTML to Markdown Converter: Free, Instant, Private',
+    title: 'HTML to Markdown Converter: Free, Private',
     description: 'Convert HTML to clean Markdown in your browser, including tables, code blocks, links and lists. Copy it, download it, or open it in a live Markdown preview.',
     h1: 'Convert HTML to Markdown',
     lede: 'Paste HTML from a web page, an email or a CMS and get clean Markdown back, with tables, code blocks, links and lists kept.',
