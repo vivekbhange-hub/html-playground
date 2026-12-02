@@ -3,7 +3,7 @@
 import Base from '../layouts/Base.astro';
 import { SITE } from '../data/site.js';
 
-interface Props { page: { path: string; name: string; title: string; description: string; h1: string; lede: string; steps: string[]; faq: { q: string; a: string }[] } }
+interface Props { page: { path: string; name: string; title: string; description: string; h1: string; lede: string; sub?: string; steps: string[]; faq: { q: string; a: string }[] } }
 const { page } = Astro.props;
 const url = new URL(page.path, SITE.origin).href;
 const isHome = page.path === '/';
@@ -26,13 +26,14 @@ const ld: object[] = [
   <div class="wrap-wide">
     <header class="page-head">
       <h1>{page.h1}</h1>
-      <p class="lede">{page.lede}</p>
+      <p class="lede">{page.sub ?? page.lede}</p>
     </header>
     <slot />
   </div>
   <section class="section">
     <div class="wrap">
       <h2>How to use it</h2>
+      {page.sub && <p class="intro">{page.lede}</p>}
       <ol class="steps">{page.steps.map((s) => <li>{s}</li>)}</ol>
     </div>
   </section>

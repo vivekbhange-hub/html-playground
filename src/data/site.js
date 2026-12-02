@@ -33,6 +33,7 @@ export const PAGES = {
     title: 'HTML, CSS and JS Playground Online, Free',
     description: 'Write HTML, CSS and JavaScript and see the result live, with a console. Sandboxed, private and free. Share by link or download one HTML file.',
     h1: 'HTML, CSS and JavaScript playground',
+    sub: 'Write HTML, CSS and JS and see it live, with a console. Runs in a locked sandbox.',
     lede: 'Write HTML, CSS and JavaScript and see the result as you type, with a console for logs and errors. The preview runs in a locked-down sandbox, and nothing is uploaded.',
     steps: ['Type HTML, CSS and JavaScript in the three tabs, or open an .html file.', 'Watch the preview update. console.log output and errors appear in the console underneath.', 'Download the result as one .html file, or copy a share link.'],
     faq: [
@@ -46,6 +47,7 @@ export const PAGES = {
     title: 'HTML Viewer: Open HTML Files Safely',
     description: 'Paste HTML or open an .html file to see it rendered, safely. Scripts stay off unless you turn them on, and the file is never uploaded. Free, no sign-up.',
     h1: 'HTML viewer',
+    sub: 'Paste HTML or open an .html file to see it rendered. Scripts are off by default.',
     lede: 'Paste HTML or open an .html file to see how it looks. Scripts are off by default, so even an unknown file cannot do anything, and the file never leaves your device.',
     steps: ['Paste HTML, or open or drop an .html file.', 'See it rendered next to the source.', 'Turn on "Run scripts" only if you trust the file, or send it to the playground to edit it.'],
     faq: [
@@ -59,6 +61,7 @@ export const PAGES = {
     title: 'HTML Formatter: Beautify and Minify Code',
     description: 'Beautify or minify HTML, CSS and JavaScript in your browser. Paste messy code, get clean, indented code back, or shrink it for production. Free and private.',
     h1: 'HTML, CSS and JavaScript formatter',
+    sub: 'Beautify or minify HTML, CSS and JavaScript in your browser.',
     lede: 'Turn messy or minified code into clean, indented code, or shrink it for production. Works for HTML, CSS and JavaScript, right in your browser.',
     steps: ['Paste your code. The language is detected, or pick it yourself.', 'Select Beautify for readable code, or Minify for the smallest size.', 'Copy the result or download it.'],
     faq: [
@@ -72,6 +75,7 @@ export const PAGES = {
     title: 'HTML to Markdown Converter: Free, Private',
     description: 'Convert HTML to clean Markdown in your browser, including tables, code blocks, links and lists. Copy it, download it, or open it in a live Markdown preview.',
     h1: 'Convert HTML to Markdown',
+    sub: 'Paste HTML and get clean Markdown, with tables, code and links kept.',
     lede: 'Paste HTML from a web page, an email or a CMS and get clean Markdown back, with tables, code blocks, links and lists kept.',
     steps: ['Paste HTML into the left box.', 'The Markdown appears on the right as you type.', 'Copy it, download a .md file, or open it in the live Markdown preview.'],
     faq: [
